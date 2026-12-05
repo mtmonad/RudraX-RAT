@@ -1,0 +1,11 @@
+node_modules/
+*.log
+.gradle/
+client/app/build/
+client/.gradle/
+server/rudrax.db
+server/uploads/
+server/public/apk/*.apk
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,57 @@
+name: Build RudraX-RAT APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          api-levels: '34'
+          build-tools: '34.0.0'
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x client/gradlew
+
+      - name: Build debug APK
+        run: |
+          cd client
+          ./gradlew assembleDebug --no-daemon --stacktrace
+        env:
+          GRADLE_OPTS: '-Dorg.gradle.daemon=false'
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: RudraX-RAT-debug
+          path: client/app/build/outputs/apk/debug/*.apk
+          retention-days: 30
+
+      - name: Build release APK (unsigned)
+        run: |
+          cd client
+          ./gradlew assembleRelease --no-daemon
+        continue-on-error: true
+
+      - name: Upload release APK
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: RudraX-RAT-release
+          path: client/app/build/outputs/apk/release/*.apk
+          retention-days: 30
+          if-no-files-found: ignore

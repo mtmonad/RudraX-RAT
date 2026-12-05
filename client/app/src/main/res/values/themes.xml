@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.RudraX" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
+        <item name="colorPrimary">#00d9ff</item>
+        <item name="colorPrimaryVariant">#0099cc</item>
+        <item name="colorOnPrimary">#000000</item>
+        <item name="colorSecondary">#ff4757</item>
+        <item name="colorSecondaryVariant">#cc3944</item>
+        <item name="colorOnSecondary">#ffffff</item>
+    </style>
+</resources>
