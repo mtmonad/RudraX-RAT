@@ -20,9 +20,11 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
-        with:
-          api-levels: '34'
-          build-tools: '34.0.0'
+
+      - name: Install SDK components
+        run: |
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager "platforms;android-34" "build-tools;34.0.0" "platform-tools"
 
       - name: Grant execute permission for gradlew
         run: chmod +x client/gradlew
@@ -40,18 +42,3 @@ jobs:
           name: RudraX-RAT-debug
           path: client/app/build/outputs/apk/debug/*.apk
           retention-days: 30
-
-      - name: Build release APK (unsigned)
-        run: |
-          cd client
-          ./gradlew assembleRelease --no-daemon
-        continue-on-error: true
-
-      - name: Upload release APK
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: RudraX-RAT-release
-          path: client/app/build/outputs/apk/release/*.apk
-          retention-days: 30
-          if-no-files-found: ignore
