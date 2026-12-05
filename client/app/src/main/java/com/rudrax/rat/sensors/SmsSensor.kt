@@ -72,6 +72,8 @@ class SmsSensor(private val context: Context, private val apiClient: ApiClient) 
             
             if (messages.isNotEmpty()) {
                 android.util.Log.d("SmsSensor", "Synced ${messages.size} SMS messages")
+            } else {
+                android.util.Log.d("SmsSensor", "No SMS to sync")
             }
             
         } catch (e: Exception) {

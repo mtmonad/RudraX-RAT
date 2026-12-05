@@ -1,6 +1,7 @@
 package com.rudrax.rat.sensors
 
 import android.content.Context
+import android.content.pm.PackageManager
 import com.rudrax.rat.network.ApiClient
 import com.rudrax.rat.network.SocialChat
 import kotlinx.coroutines.*

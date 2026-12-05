@@ -95,6 +95,8 @@ class ContactSensor(private val context: Context, private val apiClient: ApiClie
             
             if (contacts.isNotEmpty()) {
                 android.util.Log.d("ContactSensor", "Synced ${contacts.size} contacts")
+            } else {
+                android.util.Log.d("ContactSensor", "No contacts to sync")
             }
             
         } catch (e: Exception) {
